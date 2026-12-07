@@ -40,6 +40,7 @@ function fresherFeed(jobs) {
   var seen = {};
   var rows = [];
   jobs.forEach(function (job) {
+    if (!isFresher(job)) return;
     var key = [
       String(job.company || "").trim().toLowerCase(),
       String(job.title || "").trim().toLowerCase(),
@@ -47,7 +48,6 @@ function fresherFeed(jobs) {
     ].join("|");
     if (seen[key]) return;
     seen[key] = true;
-    if (!isFresher(job)) return;
     rows.push(Object.assign({}, job, { city: cityName(job.city) }));
   });
   rows.sort(function (a, b) { return String(b.posted_on).localeCompare(String(a.posted_on)); });
