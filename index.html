@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <title>Fresher jobs</title>
+  <meta name="description" content="Entry-level jobs for people with up to one year of experience. Filter by city or search for a role.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <a class="mark" href="#jobs">
+        <span class="mark-seal" aria-hidden="true">F</span>
+        <span>Fresher</span>
+      </a>
+      <p class="site-note">0–1 year roles</p>
+    </header>
+
+    <main id="jobs">
+      <section class="hero">
+        <p class="eyebrow">The fresher feed</p>
+        <h1>Roles for your <em>first year.</em></h1>
+        <p class="lede">Openings that welcome people with no experience, or up to one year. Choose a city, or search for the work you want.</p>
+      </section>
+
+      <section class="panel" aria-label="Find a role">
+        <form class="finder" role="search">
+          <label class="field">
+            <span>City</span>
+            <select id="city">
+              <option value="">All cities</option>
+            </select>
+          </label>
+          <label class="field field-search">
+            <span>Search</span>
+            <input id="q" type="search" placeholder="Role or company" autocomplete="off" enterkeyhint="search">
+          </label>
+        </form>
+      </section>
+
+      <div class="results-head">
+        <p id="count" class="count" aria-live="polite">Loading roles…</p>
+        <button id="clear" type="button" hidden>Clear</button>
+      </div>
+      <div id="list" class="list"></div>
+    </main>
+
+    <footer class="site-foot">
+      <p>Only roles that accept zero or one year of experience.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
